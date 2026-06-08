@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Task – HTML Links – Year 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ── hidden radios ── */
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+/* ── MCQ answer options ── */
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+
+/* ── feedback boxes ── */
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt;
+      line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ══ MCQ CSS engine: correct = b ══ */
+#q_a:checked ~ .qbox label.opt,
+#q_b:checked ~ .qbox label.opt,
+#q_c:checked ~ .qbox label.opt,
+#q_d:checked ~ .qbox label.opt { pointer-events:none; cursor:default; }
+
+#q_b:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_b:checked ~ .qbox .fb-ok           { display:block; }
+#q_b:checked ~ .qbox .reveal-correct  { display:block; }
+
+#q_a:checked ~ .qbox label[for="q_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_a:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_a:checked ~ .qbox .fb-bad-a        { display:block; }
+
+#q_c:checked ~ .qbox label[for="q_c"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_c:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_c:checked ~ .qbox .fb-bad-c        { display:block; }
+
+#q_d:checked ~ .qbox label[for="q_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q_d:checked ~ .qbox label[for="q_b"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q_d:checked ~ .qbox .fb-bad-d        { display:block; }
+</style>
+</head>
+
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- HEADER BANNER -->
+<div style="background:#007BA6;padding:28px 40px 24px;">
+  <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:rgba(255,255,255,0.72);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">
+    Year 7 Computer Science &nbsp;&middot;&nbsp; HTML
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:22pt;font-weight:700;color:#ffffff;margin:0 0 5px;">
+    &#128257; Share Task &mdash; HTML Links
+  </div>
+  <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">
+    Answer the question &nbsp;&middot;&nbsp; Check your answer
+  </div>
+  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; &lt;a&gt;, href, target &amp; graphical links</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div style="padding:36px 40px 0;">
+
+  <!-- Task header -->
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">Q</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">The Question</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9733; Exam style</div>
+  </div>
+
+  <!-- Scenario box -->
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:18px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">Scenario</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;margin:0;">
+      A Year 7 student is building their school website. They write the following HTML for the navigation section at the top of their page:
+    </p>
+  </div>
+
+  <!-- Code block -->
+  <div style="background:#1e1e2e;border-radius:6px;padding:16px 22px;margin-bottom:18px;overflow-x:auto;">
+    <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.1;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#6c7086;">&lt;!-- Navigation links --&gt;</span>
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>Home<span style="color:#89b4fa;">&lt;/a&gt;</span>
+
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"https://www.bbc.co.uk"</span> <span style="color:#a6e3a1;">target</span>=<span style="color:#fab387;">"_blank"</span><span style="color:#89b4fa;">&gt;</span>BBC News<span style="color:#89b4fa;">&lt;/a&gt;</span>
+
+<span style="color:#89b4fa;">&lt;a</span> <span style="color:#a6e3a1;">href</span>=<span style="color:#fab387;">"home.html"</span><span style="color:#89b4fa;">&gt;</span>
+  <span style="color:#89b4fa;">&lt;img</span> <span style="color:#a6e3a1;">src</span>=<span style="color:#fab387;">"logo.png"</span> <span style="color:#a6e3a1;">alt</span>=<span style="color:#fab387;">"School logo"</span><span style="color:#89b4fa;">&gt;</span>
+<span style="color:#89b4fa;">&lt;/a&gt;</span></code>
+  </div>
+
+  <!-- Question card -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:4px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:12px;">&#10003; Check your understanding</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333333;margin-bottom:6px;line-height:1.5;">Which option correctly describes what all three links do when a visitor clicks each one?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555555;margin-bottom:16px;">Think carefully about what each attribute and tag does before choosing your answer.</div>
+
+    <input type="radio" id="q_a" name="q">
+    <input type="radio" id="q_b" name="q">
+    <input type="radio" id="q_c" name="q">
+    <input type="radio" id="q_d" name="q">
+
+    <div class="qbox">
+
+      <!-- Option A -->
+      <label for="q_a" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">A</span>
+        <strong>Home</strong> opens <code style="font-family:'Courier New',monospace;">home.html</code> in a new tab &bull; <strong>BBC News</strong> opens the BBC website in the same tab &bull; clicking the <strong>logo image</strong> opens <code style="font-family:'Courier New',monospace;">home.html</code> in a new tab
+      </label>
+
+      <!-- Option B — CORRECT -->
+      <label for="q_b" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">B</span>
+        <strong>Home</strong> opens <code style="font-family:'Courier New',monospace;">home.html</code> in the same tab &bull; <strong>BBC News</strong> opens the BBC website in a <strong>new tab</strong> &bull; clicking the <strong>logo image</strong> opens <code style="font-family:'Courier New',monospace;">home.html</code> in the same tab
+      </label>
+
+      <!-- Option C -->
+      <label for="q_c" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">C</span>
+        <strong>Home</strong> opens <code style="font-family:'Courier New',monospace;">home.html</code> in the same tab &bull; <strong>BBC News</strong> opens the BBC website in the same tab &bull; the <strong>logo image</strong> is not clickable because <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tags cannot be used as links
+      </label>
+
+      <!-- Option D -->
+      <label for="q_d" class="opt">
+        <span style="display:inline-block;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;border-radius:4px;padding:1px 9px;margin-right:10px;">D</span>
+        <strong>Home</strong> opens <code style="font-family:'Courier New',monospace;">home.html</code> in the same tab &bull; <strong>BBC News</strong> opens the BBC website in a new tab &bull; the <strong>logo image</strong> displays on the page but is not clickable because it uses <code style="font-family:'Courier New',monospace;">src</code> instead of <code style="font-family:'Courier New',monospace;">href</code>
+      </label>
+
+      <!-- ══ CORRECT: B ══ -->
+      <div class="fb fb-ok">
+        &#10003; <strong>Correct!</strong> Here is how to read each link step by step:
+        <div class="reveal-correct">
+
+          <!-- Breakdown table -->
+          <div style="overflow-x:auto;margin-top:12px;">
+            <table style="width:100%;border-collapse:collapse;font-family:'Lato',sans-serif;font-size:13pt;">
+              <thead>
+                <tr>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Link</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">Code</th>
+                  <th style="background:#007BA6;color:#fff;padding:9px 14px;text-align:left;font-weight:700;border:1px solid #007BA6;">What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;font-weight:700;">Home</td>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">href="home.html"</code></td>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;">An <strong>internal link</strong> &mdash; just a filename, so the page is in the same folder. Opens in the <strong>same tab</strong> (no <code style="font-family:'Courier New',monospace;">target</code> attribute).</td>
+                </tr>
+                <tr style="background:#f9f9f9;">
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;font-weight:700;">BBC News</td>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">href="https://..."</code><br><code style="font-family:'Courier New',monospace;">target="_blank"</code></td>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;">An <strong>external link</strong> &mdash; full URL with <code style="font-family:'Courier New',monospace;">https://</code> points to a different website. <code style="font-family:'Courier New',monospace;">target="_blank"</code> opens it in a <strong>new tab</strong>, so the visitor stays on the school site too.</td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;font-weight:700;">Logo image</td>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;"><code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> nested inside <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code></td>
+                  <td style="padding:9px 14px;border:1px solid #d0d0d0;">A <strong>graphical link</strong> &mdash; the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag is nested <em>inside</em> the <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag, making the entire image clickable. Clicking it opens <code style="font-family:'Courier New',monospace;">home.html</code> in the <strong>same tab</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Live browser preview -->
+          <div style="margin-top:16px;">
+            <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">What the browser actually shows:</div>
+            <div style="background:#ffffff;border:2px solid #d0d0d0;border-radius:6px;padding:18px 22px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+              <span style="font-family:'Lato',sans-serif;font-size:14pt;color:#0000EE;text-decoration:underline;cursor:pointer;">Home</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-family:'Lato',sans-serif;font-size:14pt;color:#0000EE;text-decoration:underline;cursor:pointer;">BBC News</span>
+                <span style="font-family:'Lato',sans-serif;font-size:10pt;color:#007BA6;font-weight:700;border:1px solid #007BA6;border-radius:3px;padding:1px 5px;">new tab</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <div style="width:68px;height:44px;background:#e3f2fd;border:2px solid #007BA6;border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+                  <span style="font-size:20px;">&#127979;</span>
+                </div>
+                <span style="font-family:'Lato',sans-serif;font-size:10pt;color:#555;">logo.png (clickable)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key takeaways -->
+          <div style="margin-top:14px;font-family:'Lato',sans-serif;font-size:13pt;color:#1b5e20;">
+            <strong>Three key points to remember:</strong>
+            <ul style="margin:8px 0 0;padding-left:1.4em;line-height:1.8;">
+              <li>A link with just a <strong>filename</strong> as the <code style="font-family:'Courier New',monospace;">href</code> is an <strong>internal link</strong> &mdash; it goes to a page in the same folder and opens in the same tab by default.</li>
+              <li><code style="font-family:'Courier New',monospace;">target="_blank"</code> is what makes a link open in a <strong>new tab</strong>. Without it, all links open in the same tab.</li>
+              <li>A <strong>graphical link</strong> is made by nesting an <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag <em>inside</em> an <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag. The whole image becomes clickable &mdash; <code style="font-family:'Courier New',monospace;">src</code> on the image and <code style="font-family:'Courier New',monospace;">href</code> on the anchor are both needed and both correct.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- WRONG: A -->
+      <div class="fb fb-bad fb-bad-a">
+        &#10007; <strong>Not quite.</strong> The <strong>Home</strong> link has no <code style="font-family:'Courier New',monospace;">target</code> attribute, so it opens in the <strong>same tab</strong>, not a new one. Only the BBC News link has <code style="font-family:'Courier New',monospace;">target="_blank"</code> &mdash; that is the one that opens in a new tab. The logo link also has no <code style="font-family:'Courier New',monospace;">target</code>, so it opens in the same tab too.
+      </div>
+
+      <!-- WRONG: C -->
+      <div class="fb fb-bad fb-bad-c">
+        &#10007; <strong>Not quite.</strong> The logo image <em>is</em> clickable &mdash; this is a <strong>graphical link</strong>. Placing an <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag <em>inside</em> an <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag makes the entire image a clickable link. Also, the BBC News link has <code style="font-family:'Courier New',monospace;">target="_blank"</code>, so it actually opens in a <strong>new tab</strong>, not the same tab.
+      </div>
+
+      <!-- WRONG: D -->
+      <div class="fb fb-bad fb-bad-d">
+        &#10007; <strong>Not quite.</strong> The logo image <em>is</em> clickable &mdash; and using <code style="font-family:'Courier New',monospace;">src</code> on the <code style="font-family:'Courier New',monospace;">&lt;img&gt;</code> tag is completely correct. <code style="font-family:'Courier New',monospace;">src</code> tells the browser <em>which image file to show</em>, while <code style="font-family:'Courier New',monospace;">href</code> on the surrounding <code style="font-family:'Courier New',monospace;">&lt;a&gt;</code> tag controls <em>where clicking goes</em>. Both attributes are needed and both are right &mdash; they just do different jobs.
+      </div>
+
+    </div>
+  </div><!-- end question card -->
+
+  <!-- Closing strip -->
+  <div style="border-left:4px solid #00796B;background:#e8f5e9;padding:13px 18px;border-radius:0 6px 6px 0;margin-top:28px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#00796B;line-height:1.6;margin:0;">
+      Well done for completing the Share Task! Be ready to discuss your answer &mdash; your teacher will go through the solution with the class.
+    </p>
+  </div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
